@@ -1,11 +1,9 @@
-version: "3.9"
-
 services:
 
   app:
     build:
       context: ./docker/php
-    container_name: almusiqa-app
+    container_name: laravel-api-starter-app
     working_dir: /var/www
     volumes:
       - ./backend:/var/www
@@ -13,9 +11,10 @@ services:
       - db
       - redis
 
+
   nginx:
     image: nginx:alpine
-    container_name: almusiqa-nginx
+    container_name: laravel-api-starter-nginx
     ports:
       - "8000:80"
     volumes:
@@ -24,25 +23,28 @@ services:
     depends_on:
       - app
 
+
   db:
     image: mysql:8.0
-    container_name: almusiqa-db
+    container_name: laravel-api-starter-db
     restart: always
     environment:
-      MYSQL_DATABASE: almusiqa
+      MYSQL_DATABASE: laravel
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_PASSWORD: root
-      MYSQL_USER: almusiqa
+      MYSQL_PASSWORD: password
+      MYSQL_USER: laravel
     ports:
       - "3306:3306"
     volumes:
       - dbdata:/var/lib/mysql
 
+
   redis:
     image: redis:7
-    container_name: almusiqa-redis
+    container_name: laravel-api-starter-redis
     ports:
       - "6379:6379"
+
 
 volumes:
   dbdata:
