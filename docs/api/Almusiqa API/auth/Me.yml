@@ -1,0 +1,20 @@
+info:
+  name: Me
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/auth/me"
+  headers:
+    - name: Authorization
+      value: "Authorization: Bearer 8|15f3o3i4um9BsMQn47G2VI0og3VaytdGsDit7bfm6a7016fd"
+  auth:
+    type: bearer
+    token: 8|15f3o3i4um9BsMQn47G2VI0og3VaytdGsDit7bfm6a7016fd
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
